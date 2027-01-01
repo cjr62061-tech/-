@@ -26,4 +26,4 @@ export async function makeImage(prompt){
 export async function makeVideo(prompt){
   const data = await serverSe("/api/video", { prompt });
   return data.video;
-}
+} 
