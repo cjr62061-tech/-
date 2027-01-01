@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hamara AI</title>
+<meta name="description" content="AI chat, 24 apps, 3D game, video chat">
+<meta name="theme-color" content="#6d5cff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topBar">
+  <button class="iconBtn" id="menuBtn" aria-label="Menu">
+    <i data-lucide="menu"></i>
+  </button>
+  <div class="brand">
+    <span id="appName">Hamara AI</span>
+    <small id="planBadge">FREE PLAN</small>
+  </div>
+  <button class="iconBtn" onclick="newChat()" aria-label="New Chat">
+    <i data-lucide="square-pen"></i>
+  </button>
+  <div id="topDp" onclick="document.querySelector('[data-page=profilePage]').click()"></div>
+</header>
+
+<main>
+  <section class="page active" id="homePage">
+    <div id="chat">
+      <div class="hero">
+        <div id="heroPanda"></div>
+        <h1 id="welcome">What can I help<br>you today?</h1>
+        <p>Chat, photo, video, game, kahani, sab ek jagah</p>
+      </div>
+      <div class="chips">
+        <button onclick="chipAsk(this)"><i data-lucide="pencil-line"></i>Write</button>
+        <button onclick="chipAsk(this)"><i data-lucide="lightbulb"></i>Ideas</button>
+        <button onclick="chipAsk(this)"><i data-lucide="code-2"></i>Code</button>
+        <button onclick="chipAsk(this)"><i data-lucide="graduation-cap"></i>Study</button>
+      </div>
+    </div>
+    <div class="composer">
+      <button class="iconBtn" onclick="openPhotoAI()" aria-label="Photo">
+        <i data-lucide="plus"></i>
+      </button>
+      <input id="msg" placeholder="Message Hamara AI..." autocomplete="off">
+      <button class="iconBtn" onclick="openVoice()" aria-label="Voice">
+        <i data-lucide="mic"></i>
+      </button>
+      <button class="sendBtn" id="sendBtn" aria-label="Send">
+        <i data-lucide="arrow-up"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="page" id="appsPage">
+    <h2 class="pageTitle">All Apps</h2>
+    <div class="searchBox">
+      <i data-lucide="search"></i>
+      <input placeholder="App dhundho..." oninput="searchApps(this.value)">
+    </div>
+    <div id="appGrid"></div>
+  </section>
+
+  <section class="page" id="profilePage">
+    <div class="profileCard">
+      <div id="profileChar" onclick="openCharacter()"></div>
+      <h2 id="username">@Guest</h2>
+      <p id="email"></p>
+      <div class="stats">
+        <div><b id="levelBox">1</b><span>Level</span></div>
+        <div><b id="gemsBox">100</b><span>Gems</span></div>
+        <div><b id="winsBox">0</b><span>Wins</span></div>
+      </div>
+    </div>
+    <button class="bigBtn" onclick="openPanel('login')">
+      <i data-lucide="log-in"></i> Login / Signup
+    </button>
+    <button class="bigBtn ghost" onclick="openCharacter()">
+      <i data-lucide="box"></i> My 3D Character
+    </button>
+    <button class="bigBtn ghost" onclick="meraJaanwarDikhao()">
+      <i data-lucide="paw-print"></i> My Creature
+    </button>
+    <button class="bigBtn ghost" onclick="openFriends()">
+      <i data-lucide="users"></i> Mere Dost
+    </button>
+    <button class="bigBtn ghost" onclick="rozInaamDikhao()">
+      <i data-lucide="gift"></i> Roz Wala Inaam
+    </button>
+    <button class="bigBtn ghost" onclick="openDaily()">
+      <i data-lucide="calendar-check"></i> Roz Ka Sawal
+    </button>
+    <button class="bigBtn ghost" onclick="openGift()">
+      <i data-lucide="gem"></i> Dost Ko Gems Bhejo
+    </button>
+    <button class="bigBtn ghost" onclick="openRoom()">
+      <i data-lucide="sofa"></i> Apna Room Sajao
+    </button>
+    <button class="bigBtn gold" onclick="openPanel('upgrade')">
+      <i data-lucide="crown"></i> Upgrade Plan
+    </button>
+    <button class="bigBtn ghost" onclick="openDownload()">
+      <i data-lucide="download"></i> Install App
+    </button>
+    <button class="bigBtn ghost" onclick="openPanel('settings')">
+      <i data-lucide="settings"></i> Settings
+    </button>
+    <button class="bigBtn danger" onclick="doLogout()">
+      <i data-lucide="log-out"></i> Logout
+    </button>
+  </section>
+</main>
+
+<nav class="bottomNav">
+  <button class="nav active" data-page="homePage">
+    <i data-lucide="message-circle"></i><span>Home</span>
+  </button>
+  <button class="nav" data-page="appsPage">
+    <i data-lucide="layout-grid"></i><span>Apps</span>
+  </button>
+  <button class="nav" data-page="profilePage">
+    <i data-lucide="circle-user-round"></i><span>Profile</span>
+  </button>
+</nav>
+
+<div id="shade" onclick="closeAll()"></div>
+
+<aside id="drawer">
+  <div class="drawerHead">
+    <b id="drawerName">Hamara AI</b>
+    <button class="iconBtn" onclick="closeAll()"><i data-lucide="x"></i></button>
+  </div>
+  <button class="drawerBtn" onclick="newChat()">
+    <i data-lucide="square-pen"></i> New Chat
+  </button>
+  <button class="drawerBtn" onclick="openPanel('history')">
+    <i data-lucide="history"></i> Recent Chats
+  </button>
+  <button class="drawerBtn" onclick="openPanel('saved')">
+    <i data-lucide="folder-open"></i> Saved Files
+  </button>
+  <button class="drawerBtn" onclick="openPanel('brain')">
+    <i data-lucide="brain"></i> Brain Models
+  </button>
+  <button class="drawerBtn" onclick="openTextChat()">
+    <i data-lucide="messages-square"></i> International Chat
+  </button>
+  <button class="drawerBtn" onclick="openGame()">
+    <i data-lucide="gamepad-2"></i> Game 3D World
+  </button>
+  <button class="drawerBtn" onclick="openCozy()">
+    <i data-lucide="house"></i> Cozy Loft
+  </button>
+  <button class="drawerBtn" onclick="openPanel('upgrade')">
+    <i data-lucide="crown"></i> Upgrade Plan
+  </button>
+  <button class="drawerBtn" onclick="openDownload()">
+    <i data-lucide="download"></i> Install App
+  </button>
+  <button class="drawerBtn" onclick="openPanel('settings')">
+    <i data-lucide="settings"></i> Settings
+  </button>
+  <button class="drawerBtn" onclick="openPanel('login')">
+    <i data-lucide="log-in"></i> Login / Signup
+  </button>
+  <button class="drawerBtn admin" id="adminBtn"
+    style="display:none" onclick="openAdmin()">
+    <i data-lucide="shield-check"></i> Admin Panel
+  </button>
+</aside>
+
+<section id="panel">
+  <div class="panelHead">
+    <button class="iconBtn" onclick="closeAll()">
+      <i data-lucide="arrow-left"></i>
+    </button>
+    <b id="panelTitle">App</b>
+    <button class="iconBtn" onclick="closeAll()"><i data-lucide="x"></i></button>
+  </div>
+  <div id="panelBody"></div>
+</section>
+
+<script src="lib/lucide.min.js"></script>
+<script src="lib/socket.io.min.js"></script>
+<script>
+  window.iconBanao = () => { if(window.lucide) lucide.createIcons(); };
+  window.addEventListener("load", () => window.iconBanao());
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./lib/three.module.js",
+    "three/addons/loaders/GLTFLoader.js": "./lib/GLTFLoader.js",
+    "three/addons/exporters/GLTFExporter.js": "./lib/GLTFExporter.js"
+  }
+}
+</script>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="character.js"></script>
+<script type="module" src="apps.js"></script>
+<script type="module" src="chat.js"></script>
+<script type="module" src="game.js"></script>
+<script type="module" src="admin.js"></script>
+<script type="module" src="cozy.js"></script>
+<script type="module" src="panels.js"></script>
+<script type="module" src="friends.js"></script>
+<script type="module" src="animation.js"></script>
+<script type="module" src="video-ai.js"></script>
+<script type="module" src="voice.js"></script>
+<script type="module" src="music-auto.js"></script>
+<script type="module" src="save.js"></script>
+<script type="module" src="upgrade.js"></script>
+<script type="module" src="download.js"></script>
+<script type="module" src="shop.js"></script>
+<script type="module" src="reward.js"></script>
+<script type="module" src="photo.js"></script>
+<script type="module" src="story.js"></script>
+<script type="module" src="quiz.js"></script>
+<script type="module" src="song.js"></script>
+<script type="module" src="private.js"></script>
+<script type="module" src="theme.js"></script>
+<script type="module" src="room.js"></script>
+<script type="module" src="gift.js"></script>
+<script type="module" src="daily.js"></script>
+
+<script>
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("service-worker.js");
+  }
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("dragstart", e => e.preventDefault());
+</script>
+</body>
+</html>
