@@ -1,5 +1,6 @@
 // Render wala link yaha daalna hai, sirf ye ek line badalni hai
 export const BRAIN_URL = "https://hamara-ai-brain.onrender.com";
+window.BRAIN_URL = BRAIN_URL;
 
 async function serverSe(rasta, data){
   const r = await fetch(BRAIN_URL + rasta, {
